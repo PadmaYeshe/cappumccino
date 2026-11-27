@@ -19,6 +19,7 @@
   --paper:#f7f2e6; --surface:#fffaf0; --ink:#211f1c; --muted:#6b655a; --rule:#d3c5ae;
   --seal:#851a1a;            /* cinnabar: I Ching accent, moving-line marks */
   --saffron:#9c5a0a;         /* Mañjuśrī gold: Mo accent */
+  --lapis:#1f4f7a;           /* lapis: Tarot accent */
   --coin:#b8934c; --coin-ink:#3a2a10;
   --good:#2f6b4f; --mixed:#8a6410; --bad:#8a2a2a;
   --display:"Cormorant Garamond","EB Garamond",Georgia,serif;
@@ -28,11 +29,11 @@
 }
 @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
   --paper:#191512; --surface:#231d18; --ink:#ece3d2; --muted:#a59b8a; --rule:#40362d;
-  --seal:#e07f6c; --saffron:#e3a84a; --coin:#b9965a; --coin-ink:#2a1e0c;
+  --seal:#e07f6c; --saffron:#e3a84a; --lapis:#7fb0dc; --coin:#b9965a; --coin-ink:#2a1e0c;
   --good:#7dbf9b; --mixed:#e0b25a; --bad:#e58f80; color-scheme:dark } }
 :root[data-theme="dark"]{
   --paper:#191512; --surface:#231d18; --ink:#ece3d2; --muted:#a59b8a; --rule:#40362d;
-  --seal:#e07f6c; --saffron:#e3a84a; --coin:#b9965a; --coin-ink:#2a1e0c;
+  --seal:#e07f6c; --saffron:#e3a84a; --lapis:#7fb0dc; --coin:#b9965a; --coin-ink:#2a1e0c;
   --good:#7dbf9b; --mixed:#e0b25a; --bad:#e58f80; color-scheme:dark }
 
 *{box-sizing:border-box}
@@ -41,6 +42,7 @@ body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:
   padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 56px}
 .app{max-width:44rem;margin:0 auto;display:flex;flex-direction:column;gap:22px;--accent:var(--seal)}
 .app[data-mode="mo"]{--accent:var(--saffron)}
+.app[data-mode="tarot"]{--accent:var(--lapis)}
 button{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.15;margin:0;text-wrap:balance}
@@ -49,7 +51,7 @@ p{margin:0}
 header h1{font-size:2.5rem;letter-spacing:.005em}
 header p{color:var(--muted);max-width:36rem;margin-top:6px}
 
-.tabs{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--rule);border-radius:10px;overflow:hidden}
+.tabs{display:grid;grid-template-columns:1fr 1fr 1fr;border:1px solid var(--rule);border-radius:10px;overflow:hidden}
 .tabs button{background:transparent;border:0;padding:12px 10px;display:flex;flex-direction:column;align-items:center;gap:1px}
 .tabs button + button{border-left:1px solid var(--rule)}
 .tabs .t{font-family:var(--display);font-size:1.35rem;font-weight:600}
@@ -179,6 +181,29 @@ th{font-weight:600;color:var(--muted)}
 .jlist .d{color:var(--muted);font-size:.9rem;font-variant-numeric:tabular-nums}
 .jlist .r{min-width:0}
 .jlist .qq{display:block;color:var(--muted);font-style:italic;font-size:.95rem;overflow-wrap:anywhere}
+.tmethods{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tmethods button{background:transparent;border:1px solid var(--rule);border-radius:10px;padding:9px 10px;text-align:left;display:flex;flex-direction:column;gap:1px}
+.tmethods button .t{font-family:var(--display);font-size:1.12rem;font-weight:600}
+.tmethods button .s{font-size:.88rem;color:var(--muted)}
+.tmethods button[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.tactions{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.tman{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;font-size:.92rem;color:var(--muted)}
+.tman input{font:inherit;color:var(--ink);background:var(--paper);border:1px solid var(--rule);border-radius:8px;padding:5px 8px;width:5.2em}
+.tman a,.tspread a{color:var(--accent)}
+.tspread{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.tspread li{display:grid;grid-template-columns:2rem 1fr auto;gap:10px;align-items:baseline;border-bottom:1px solid var(--rule);padding:9px 0}
+.tspread li.next{background:color-mix(in srgb,var(--accent) 7%,transparent)}
+.tspread .pn{font-variant-numeric:tabular-nums;color:var(--muted);text-align:right}
+.tspread .pl{min-width:0}
+.tspread .pl b{font-weight:600}
+.tspread .pl .pool{display:block;font-size:.85rem;color:var(--muted)}
+.tspread .pl input{font:inherit;font-size:.95rem;color:var(--ink);background:transparent;border:0;border-bottom:1px dashed var(--rule);padding:2px 0;width:100%}
+.tspread .ar{text-align:right;white-space:nowrap}
+.tspread .ar .num{font-family:var(--display);font-size:1.35rem;font-weight:600}
+.tspread .ar a{display:block;font-size:.9rem}
+@media (max-width:520px){ .jlist .jopen{grid-template-columns:1fr;gap:0} .jlist .jedit{min-width:0} }
+.tbig{text-align:center;display:flex;flex-direction:column;gap:6px;align-items:center}
+.tbig .num{font-family:var(--display);font-size:3.2rem;font-weight:600;line-height:1;color:var(--accent)}
 .help{display:flex;flex-direction:column;gap:2px;border-top:1px solid var(--rule);padding-top:10px}
 .help details{border:0;background:transparent;padding:4px 0}
 .help summary{font-family:var(--body);font-size:.95rem;font-weight:400;color:var(--muted)}
@@ -211,6 +236,7 @@ footer{color:var(--muted);font-size:.92rem;border-top:1px solid var(--rule);padd
   <div class="tabs" role="tablist">
     <button role="tab" id="tab-ic" aria-controls="panel-ic" aria-selected="true"><span class="t">I Ching</span><span class="s" data-t="tabIcSub"></span></button>
     <button role="tab" id="tab-mo" aria-controls="panel-mo" aria-selected="false"><span class="t">Mo</span><span class="s" data-t="tabMoSub"></span></button>
+    <button role="tab" id="tab-tarot" aria-controls="panel-tarot" aria-selected="false"><span class="t">Tarot</span><span class="s" data-t="tabTaSub"></span></button>
   </div>
 
   <div class="q">
@@ -265,6 +291,18 @@ footer{color:var(--muted);font-size:.92rem;border-top:1px solid var(--rule);padd
     <div class="reading" id="mo-result" hidden></div>
   </section>
 
+  <!-- TAROT (Tarot Door, Nelise Carbonare) -->
+  <section class="panel" id="panel-tarot" role="tabpanel" aria-labelledby="tab-tarot" hidden>
+    <div class="stage">
+      <div class="tmethods" id="t-methods"></div>
+      <p class="small" id="t-desc" style="text-align:center"></p>
+      <div class="tactions"><button class="primary" id="t-draw"></button><button class="ghost" id="t-all"></button></div>
+      <p class="status" id="t-status" aria-live="polite"></p>
+      <div class="tman"><label for="t-num" id="t-manlab"></label><input id="t-num" type="number" inputmode="numeric" min="1" max="78"><button class="ghost" id="t-add" data-t="taAdd"></button><a id="t-board" target="_blank" rel="noopener"></a></div>
+    </div>
+    <div id="t-result"></div>
+  </section>
+
   <section class="journal" aria-labelledby="jh">
     <h2 id="jh"></h2>
     <p class="small" id="j-empty" data-t="jEmpty"></p>
@@ -293,6 +331,13 @@ footer{color:var(--muted);font-size:.92rem;border-top:1px solid var(--rule);padd
       <summary data-t="sylSum"></summary>
       <p class="small" data-t="sylNote"></p>
       <div class="tablewrap"><table id="syl-table"></table></div>
+    </details>
+  </section>
+
+  <section class="help" id="help-tarot" hidden>
+    <details>
+      <summary data-t="taHowSum"></summary>
+      <div data-t="taHow"></div>
     </details>
   </section>
 
@@ -1575,8 +1620,17 @@ var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce
 /* ---------- interface text ---------- */
 var T={
 en:{
-intro:"Cast the die of Mañjuśrī or throw the three coins. The full reading appears below the cast: the Judgment, the Image and the lines for the I Ching; the sign, the eleven areas of life and the supports for the Mo.",
-tabIcSub:"three coins, six throws",tabMoSub:"one die, two casts",
+intro:"Cast the die of Mañjuśrī or throw the three coins. The full reading appears below the cast: the Judgment, the Image and the lines for the I Ching; the sign, the eleven areas of life and the supports for the Mo. The Tarot tab draws the arcana of the Tarot Door Egyptian Tarot, with the text on the author's site.",
+tabIcSub:"three coins, six throws",tabTaSub:"Egyptian, Tarot Door",
+taMeth:{qM:["Major arcana","one card, broad question"],qm:["Minor arcana","one card, specific question"],simple:["Simple Method","14 arcana"],full:["Full Method","25 arcana"]},
+taDesc:{qM:"Think of a broad question and draw one Major Arcanum (1 to 22).",qm:"Think of a specific, everyday question and draw one Minor Arcanum (23 to 78).",simple:"Fourteen positions. 1, 2, 3, 7 and 11 are drawn from the Major Arcana; the others are your specific questions, drawn from the Minor Arcana. You can write each question in its position.",full:"Twenty-five positions. 1, 2, 3, 4, 9, 10, 15, 20 and 21 are drawn from the Major Arcana; the others are your specific questions, drawn from the Minor Arcana. You can write each question in its position."},
+taDraw:"Draw an arcanum",taDrawN:"Draw the next arcanum ({k} of {n})",taAll:"Draw all the rest",taNew:"New reading",
+taMan:"Chose on the Tarot Door board? Arcanum number:",taAdd:"Record",taBoardM:"Open the Major Arcana board",taBoardm:"Open the Minor Arcana board",
+taBad:"For this position the number must be between {a} and {b}.",taDup:"Arcanum {n} is already in this reading.",taDone:"Reading complete. Tap each arcanum to read its text on Tarot Door.",
+taArc:"Arcanum",taMaj:"Major Arcanum",taMin:"Minor Arcanum",taRead:"Read on Tarot Door ↗",taQph:"your question for this position",taPos:"Position",
+taLbl:{me:"Who am I at this moment?",be:"Who do I want to become?",past:"Past",beg:"Beginning",pres:"Present",dev:"Development",peak:"Peak",fut:"Future",end:"End"},
+taHowSum:"About this tab",
+taHow:"<p>This tab follows the Egyptian Tarot of Nelise Carbonare (<i>Tarot Egípcio: A Jornada em busca do Ser</i>), as published on <a href=\"https://tarotdoor.com/Geral/Portas/TOnline.html\" target=\"_blank\" rel=\"noopener\">tarotdoor.com</a>. The app only draws the arcana and keeps the journal; the interpretations are the author's texts and open on her site (an internet connection is needed for them).</p><p>The 78 arcana: 1 to 22 are the Major Arcana, for broad questions; 23 to 78 the Minor Arcana, for specific questions. Within one reading an arcanum is never drawn twice.</p>",tabMoSub:"one die, two casts",
 qLabel:"Your question (optional; kept with the reading in the journal, where you can also annotate it later)",
 throwC:"Throw the coins",newR:"New reading",sixCast:"Six lines cast.",throwN:"Throw {n} of 6",firstBottom:". The first line goes at the bottom.",
 icManual:"Threw real coins? Enter the total:",
@@ -1609,12 +1663,21 @@ fullMo:"Full text in the Mo book: page <b>{a}</b> (PDF page <b>{b}</b>).",
 cats:["Family, property and life","Intentions and aims","Friends and wealth","Enemies","Guests","Illness","Harmful spirits","Spiritual practice","A lost article","Will they come? Will it be done?","All other matters"],
 firmQ:"How firm is the answer?",firmTx:"Cast twice more. The same pair again means very firm; the pair reversed means weak; any other pair leaves the answer as it stands.",
 firmBtn:"Cast twice more",firmSame:"The same pair: the answer is very firm.",firmRev:"The pair reversed: the answer is weak.",firmOther:"A different pair: the answer stands as it is.",
-journal:"Journal",journalIc:"I Ching journal",journalMo:"Mo journal",jEmpty:"Your readings will be listed here. They are kept on this device only.",jClear:"Clear the journal",jEdit:"annotate",jEditOn:"edit note",jQ:"Question or reference",jN:"Notes (what happened, how you read it…)",jSave:"Save",jCancel:"Cancel",jDel:"Delete this reading",jStar:"Mark as favourite",jUnstar:"Remove from favourites",jPrune:"Delete the readings without a star",jPruneC:"Tap again to delete {n} reading(s) without a star",jDelC:"Tap again to delete",jExport:"Export the journal (.txt)",jQx:"Question",jNx:"Notes",jConfirm:"Tap again to erase every reading in this journal",
-footer:"The readings in this app are written for it: the oracle phrases of the I Ching are rendered afresh from the Chinese, and each Mo answer is a condensed account of Mipham's text. The page references point to the full text in your two PDF files: <i>The I Ching or Book of Changes</i> (Wilhelm/Baynes) and <i>Mo: Tibetan Divination System</i> (Mipham; translated by Goldberg and Dakpa).<br>Version 11.",
+journal:"Journal",journalIc:"I Ching journal",journalMo:"Mo journal",journalTa:"Tarot journal",jEmpty:"Your readings will be listed here. They are kept on this device only.",jClear:"Clear the journal",jEdit:"annotate",jEditOn:"edit note",jQ:"Question or reference",jN:"Notes (what happened, how you read it…)",jSave:"Save",jCancel:"Cancel",jDel:"Delete this reading",jStar:"Mark as favourite",jUnstar:"Remove from favourites",jPrune:"Delete the readings without a star",jPruneC:"Tap again to delete {n} reading(s) without a star",jDelC:"Tap again to delete",jExport:"Export the journal (.txt)",jQx:"Question",jNx:"Notes",jConfirm:"Tap again to erase every reading in this journal",
+footer:"The readings in this app are written for it: the oracle phrases of the I Ching are rendered afresh from the Chinese, and each Mo answer is a condensed account of Mipham's text. The page references point to the full text in your two PDF files: <i>The I Ching or Book of Changes</i> (Wilhelm/Baynes) and <i>Mo: Tibetan Divination System</i> (Mipham; translated by Goldberg and Dakpa).<br>Version 12.",
 locale:"en-GB"},
 pt:{
-intro:"Lance o dado de Mañjuśrī ou jogue as três moedas. A leitura completa aparece logo abaixo: o Julgamento, a Imagem e as linhas do I Ching; o sinal, as onze áreas da vida e os apoios do Mo.",
-tabIcSub:"três moedas, seis lançamentos",tabMoSub:"um dado, dois lançamentos",
+intro:"Lance o dado de Mañjuśrī ou jogue as três moedas. A leitura completa aparece logo abaixo: o Julgamento, a Imagem e as linhas do I Ching; o sinal, as onze áreas da vida e os apoios do Mo. Na aba do Tarot, os arcanos do Tarot Egípcio do Tarot Door, com o texto no site da autora.",
+tabIcSub:"três moedas, seis lançamentos",tabTaSub:"egípcio, Tarot Door",
+taMeth:{qM:["Arcanos Maiores","uma carta, questão abrangente"],qm:["Arcanos Menores","uma carta, questão específica"],simple:["Método Simples","14 arcanos"],full:["Método Completo","25 arcanos"]},
+taDesc:{qM:"Pense numa questão abrangente e tire um Arcano Maior (1 a 22).",qm:"Pense numa questão específica, do dia a dia, e tire um Arcano Menor (23 a 78).",simple:"Catorze posições. As posições 1, 2, 3, 7 e 11 saem dos Arcanos Maiores; as demais são as suas questões específicas e saem dos Arcanos Menores. Você pode escrever cada questão na sua posição.",full:"Vinte e cinco posições. As posições 1, 2, 3, 4, 9, 10, 15, 20 e 21 saem dos Arcanos Maiores; as demais são as suas questões específicas e saem dos Arcanos Menores. Você pode escrever cada questão na sua posição."},
+taDraw:"Tirar um arcano",taDrawN:"Tirar o próximo arcano ({k} de {n})",taAll:"Tirar todos os restantes",taNew:"Nova leitura",
+taMan:"Escolheu no quadro do Tarot Door? Número do arcano:",taAdd:"Registrar",taBoardM:"Abrir o quadro dos Arcanos Maiores",taBoardm:"Abrir o quadro dos Arcanos Menores",
+taBad:"Para esta posição, o número deve estar entre {a} e {b}.",taDup:"O Arcano {n} já está nesta leitura.",taDone:"Leitura completa. Toque em cada arcano para ler o texto no Tarot Door.",
+taArc:"Arcano",taMaj:"Arcano Maior",taMin:"Arcano Menor",taRead:"Ler no Tarot Door ↗",taQph:"sua questão para esta posição",taPos:"Posição",
+taLbl:{me:"Quem eu sou neste momento?",be:"Quem eu quero vir a ser?",past:"Passado",beg:"Início",pres:"Presente",dev:"Desenvolvimento",peak:"Auge",fut:"Futuro",end:"Final"},
+taHowSum:"Sobre esta aba",
+taHow:"<p>Esta aba segue o Tarot Egípcio de Nelise Carbonare (<i>Tarot Egípcio: A Jornada em busca do Ser</i>), tal como publicado em <a href=\"https://tarotdoor.com/Geral/Portas/TOnline.html\" target=\"_blank\" rel=\"noopener\">tarotdoor.com</a>. O aplicativo apenas tira os arcanos e guarda o diário; as interpretações são os textos da autora e abrem no site dela (para isso é preciso internet).</p><p>Os 78 arcanos: de 1 a 22, os Arcanos Maiores, para questões abrangentes; de 23 a 78, os Arcanos Menores, para questões específicas. Numa mesma leitura, nenhum arcano sai duas vezes.</p>",tabMoSub:"um dado, dois lançamentos",
 qLabel:"Sua pergunta (opcional; fica guardada com a leitura no diário, onde também pode ser anotada depois)",
 throwC:"Jogar as moedas",newR:"Nova leitura",sixCast:"Seis linhas lançadas.",throwN:"Lançamento {n} de 6",firstBottom:". A primeira linha fica embaixo.",
 icManual:"Jogou moedas de verdade? Indique o total:",
@@ -1647,8 +1710,8 @@ fullMo:"Texto completo no livro do Mo: página <b>{a}</b> (página <b>{b}</b> do
 cats:["Família, bens e vida","Intenções e objetivos","Amigos e riqueza","Inimigos","Visitas e viajantes","Doença","Espíritos nocivos","Prática espiritual","Objeto perdido","Virão? Será realizado?","Todos os outros assuntos"],
 firmQ:"Quão firme é a resposta?",firmTx:"Lance mais duas vezes. O mesmo par de novo significa muito firme; o par invertido significa fraca; qualquer outro par deixa a resposta como está.",
 firmBtn:"Lançar mais duas vezes",firmSame:"O mesmo par: a resposta é muito firme.",firmRev:"O par invertido: a resposta é fraca.",firmOther:"Um par diferente: a resposta permanece como está.",
-journal:"Diário",journalIc:"Diário do I Ching",journalMo:"Diário do Mo",jEmpty:"Suas leituras aparecerão aqui. Ficam guardadas apenas neste aparelho.",jClear:"Apagar o diário",jEdit:"anotar",jEditOn:"editar nota",jQ:"Pergunta ou referência",jN:"Notas (o que aconteceu, como você leu…)",jSave:"Guardar",jCancel:"Cancelar",jDel:"Excluir esta leitura",jStar:"Marcar como favorita",jUnstar:"Tirar dos favoritos",jPrune:"Apagar as leituras sem estrela",jPruneC:"Toque de novo para apagar {n} leitura(s) sem estrela",jDelC:"Toque de novo para excluir",jExport:"Exportar o diário (.txt)",jQx:"Pergunta",jNx:"Notas",jConfirm:"Toque de novo para apagar todas as leituras deste diário",
-footer:"As leituras deste aplicativo foram escritas para ele: as frases oraculares do I Ching foram vertidas de novo a partir do chinês, e cada resposta do Mo é um relato condensado do texto de Mipham. As referências de página remetem ao texto completo nos seus dois PDFs: <i>The I Ching or Book of Changes</i> (Wilhelm/Baynes) e <i>Mo: Tibetan Divination System</i> (Mipham; tradução de Goldberg e Dakpa).<br>Versão 11.",
+journal:"Diário",journalIc:"Diário do I Ching",journalMo:"Diário do Mo",journalTa:"Diário do Tarot",jEmpty:"Suas leituras aparecerão aqui. Ficam guardadas apenas neste aparelho.",jClear:"Apagar o diário",jEdit:"anotar",jEditOn:"editar nota",jQ:"Pergunta ou referência",jN:"Notas (o que aconteceu, como você leu…)",jSave:"Guardar",jCancel:"Cancelar",jDel:"Excluir esta leitura",jStar:"Marcar como favorita",jUnstar:"Tirar dos favoritos",jPrune:"Apagar as leituras sem estrela",jPruneC:"Toque de novo para apagar {n} leitura(s) sem estrela",jDelC:"Toque de novo para excluir",jExport:"Exportar o diário (.txt)",jQx:"Pergunta",jNx:"Notas",jConfirm:"Toque de novo para apagar todas as leituras deste diário",
+footer:"As leituras deste aplicativo foram escritas para ele: as frases oraculares do I Ching foram vertidas de novo a partir do chinês, e cada resposta do Mo é um relato condensado do texto de Mipham. As referências de página remetem ao texto completo nos seus dois PDFs: <i>The I Ching or Book of Changes</i> (Wilhelm/Baynes) e <i>Mo: Tibetan Divination System</i> (Mipham; tradução de Goldberg e Dakpa).<br>Versão 12.",
 locale:"pt-BR"}
 };
 var LANG="pt",LANGKEY="mo-iching-lang";
@@ -1755,7 +1818,7 @@ function applyLang(){
   $("syl-table").innerHTML=th;
   $("mo-sel-a").setAttribute("aria-label",LANG==="pt"?"Primeira sílaba":"First syllable");
   $("mo-sel-b").setAttribute("aria-label",LANG==="pt"?"Segunda sílaba":"Second syllable");
-  renderBuild();renderMo();renderJournal();
+  renderBuild();renderMo();taRender();renderJournal();
   if(S.look)showHex(S.look,true);
 }
 function setLang(l){LANG=l==="en"?"en":"pt";try{localStorage.setItem(LANGKEY,LANG)}catch(e){}applyLang()}
@@ -1765,14 +1828,15 @@ $("lang-en").addEventListener("click",function(){setLang("en")});
 /* ---------- mode ---------- */
 function setMode(m,fromHash){
   S.mode=m;$("app").setAttribute("data-mode",m);
-  $("panel-ic").hidden=m!=="ic";$("help-ic").hidden=m!=="ic";$("help-mo").hidden=m!=="mo";editing=null;renderJournal();$("panel-mo").hidden=m!=="mo";
-  $("tab-ic").setAttribute("aria-selected",m==="ic");$("tab-mo").setAttribute("aria-selected",m==="mo");
+  $("panel-ic").hidden=m!=="ic";$("help-ic").hidden=m!=="ic";$("help-mo").hidden=m!=="mo";$("panel-tarot").hidden=m!=="tarot";$("help-tarot").hidden=m!=="tarot";editing=null;renderJournal();$("panel-mo").hidden=m!=="mo";
+  $("tab-ic").setAttribute("aria-selected",m==="ic");$("tab-mo").setAttribute("aria-selected",m==="mo");$("tab-tarot").setAttribute("aria-selected",m==="tarot");
   try{localStorage.setItem(MODEKEY,m)}catch(e){}
-  if(!fromHash){try{history.replaceState(null,"","#"+(m==="mo"?"mo":"iching"))}catch(e){}}
+  if(!fromHash){try{history.replaceState(null,"","#"+(m==="mo"?"mo":m==="tarot"?"tarot":"iching"))}catch(e){}}
 }
 $("tab-ic").addEventListener("click",function(){setMode("ic")});
 $("tab-mo").addEventListener("click",function(){setMode("mo")});
-window.addEventListener("hashchange",function(){var h=location.hash;if(h==="#mo")setMode("mo",true);else if(h==="#iching")setMode("ic",true)});
+$("tab-tarot").addEventListener("click",function(){setMode("tarot")});
+window.addEventListener("hashchange",function(){var h=location.hash;if(h==="#mo")setMode("mo",true);else if(h==="#tarot")setMode("tarot",true);else if(h==="#iching")setMode("ic",true)});
 
 /* ---------- I Ching ---------- */
 var coins=[].slice.call(document.querySelectorAll(".coin")),rot=[0,0,0];
@@ -1960,6 +2024,105 @@ $("mo-cast").addEventListener("click",function(){
   });
 })();
 
+/* ---------- Tarot (Tarot Door) ---------- */
+var TD="https://tarotdoor.com/";
+function tP(pool,lbl){return{pool:pool,lbl:lbl||null}}
+var TM={qM:{pos:[tP("M")]},qm:{pos:[tP("m")]},simple:{pos:[]},full:{pos:[]}};
+(function(){
+  var sm={1:"me",2:"be",3:"past",7:"pres",11:"fut"};
+  for(var i=1;i<=14;i++)TM.simple.pos.push(sm[i]?tP("M",sm[i]):tP("m"));
+  var fm={1:"me",2:"be",3:"past",4:"beg",9:"pres",10:"dev",15:"peak",20:"fut",21:"end"};
+  for(var j=1;j<=25;j++)TM.full.pos.push(fm[j]?tP("M",fm[j]):tP("m"));
+})();
+S.tm="qM";S.tc=[];S.tq=[];S.tcur=null;
+var TMORDER=["qM","qm","simple","full"];
+function poolRange(p){return p==="M"?[1,22]:[23,78]}
+function arcURL(n){return TD+"Livro/Arcanos/Texto/L"+("0"+n).slice(-2)+".php#top"}
+function boardURL(p){return TD+"Servicos/TOnline/"+(p==="M"?"QMaior":"QMenor")+".html"}
+function arcKind(n){return n<=22?t("taMaj"):t("taMin")}
+function taRows(tm,c,tq){
+  var L=t("taLbl");
+  return TM[tm].pos.map(function(p,i){
+    var lab=p.lbl?L[p.lbl]:((tq&&tq[i])||"");
+    return (i+1)+". "+(lab?lab+": ":"")+(c[i]?t("taArc")+" "+c[i]:"—");
+  });
+}
+function taLabel(e){
+  var M=TM[e.tm];if(!M)return"Tarot";
+  if(M.pos.length===1)return"Tarot: "+(e.c[0]?arcKind(e.c[0])+" "+e.c[0]:"—");
+  var nm=t("taMeth")[e.tm][0],tot=M.pos.length;
+  return"Tarot: "+nm+(e.c.length<tot?" ("+e.c.length+"/"+tot+")":"")+" · "+e.c.join(", ");
+}
+function taSync(){
+  if(S.tcur==null)return;
+  for(var i=0;i<J.length;i++)if(J[i].t===S.tcur){J[i].c=S.tc.slice();J[i].tq=S.tq.slice();break}
+  saveJ(J);renderJournal();
+}
+function taPut(n){
+  var M=TM[S.tm],k=S.tc.length;if(k>=M.pos.length)return false;
+  var r=poolRange(M.pos[k].pool);
+  if(!(n>=r[0]&&n<=r[1])){$("t-status").textContent=t("taBad",{a:r[0],b:r[1]});$("t-num").value="";return false}
+  if(S.tc.indexOf(n)>=0){$("t-status").textContent=t("taDup",{n:n});return false}
+  S.tc.push(n);$("t-status").textContent="";
+  if(S.tcur==null){var e={m:"tarot",tm:S.tm,c:S.tc.slice(),tq:S.tq.slice()};journalAdd(e);S.tcur=e.t}else taSync();
+  return true;
+}
+function taRandom(){
+  var M=TM[S.tm],k=S.tc.length,r=poolRange(M.pos[k].pool),free=[];
+  for(var n=r[0];n<=r[1];n++)if(S.tc.indexOf(n)<0)free.push(n);
+  return free[rnd(free.length)];
+}
+function taNew(){S.tc=[];S.tq=[];S.tcur=null;$("t-status").textContent="";$("t-num").value=""}
+function taRender(){
+  if(!$("t-methods"))return;
+  var Mt=t("taMeth"),h="";
+  TMORDER.forEach(function(k){h+='<button type="button" data-k="'+k+'" aria-pressed="'+(S.tm===k)+'"><span class="t">'+Mt[k][0]+'</span><span class="s">'+Mt[k][1]+"</span></button>"});
+  $("t-methods").innerHTML=h;
+  [].forEach.call($("t-methods").querySelectorAll("button"),function(b){b.addEventListener("click",function(){var k=b.getAttribute("data-k");if(k===S.tm&&!S.tc.length)return;S.tm=k;taNew();taRender()})});
+  $("t-desc").textContent=t("taDesc")[S.tm];
+  var M=TM[S.tm],n=M.pos.length,k=S.tc.length,done=k>=n;
+  $("t-draw").textContent=done?t("taNew"):(n>1?t("taDrawN",{k:k+1,n:n}):t("taDraw"));
+  $("t-all").textContent=t("taAll");$("t-all").hidden=done||n===1;
+  $("t-manlab").textContent=t("taMan");
+  $("t-add").disabled=done;$("t-num").disabled=done;
+  var pool=done?M.pos[n-1].pool:M.pos[k].pool,rg=poolRange(pool);
+  $("t-num").min=rg[0];$("t-num").max=rg[1];$("t-num").placeholder=rg[0]+"–"+rg[1];
+  $("t-board").href=boardURL(pool);$("t-board").textContent=pool==="M"?t("taBoardM"):t("taBoardm");
+  if(done&&!$("t-status").textContent)$("t-status").textContent=n>1?t("taDone"):"";
+  var R=$("t-result");R.innerHTML="";
+  if(n===1){
+    if(k){var a=S.tc[0];R.innerHTML='<div class="tbig"><span class="kicker">'+arcKind(a)+'</span><span class="num">'+a+'</span><a class="primary" style="text-decoration:none" href="'+arcURL(a)+'" target="_blank" rel="noopener">'+t("taRead")+"</a></div>"}
+    return;
+  }
+  var ol=document.createElement("ol");ol.className="tspread";var L=t("taLbl");
+  M.pos.forEach(function(p,i){
+    var li=document.createElement("li");if(i===k&&!done)li.className="next";
+    var c1=document.createElement("span");c1.className="pn";c1.textContent=i+1;
+    var c2=document.createElement("span");c2.className="pl";
+    if(p.lbl){c2.innerHTML="<b>"+esc(L[p.lbl])+"</b>"}
+    else{var inp=document.createElement("input");inp.type="text";inp.maxLength=200;inp.placeholder=t("taQph");inp.value=S.tq[i]||"";inp.setAttribute("aria-label",t("taPos")+" "+(i+1));
+      inp.addEventListener("change",function(){S.tq[i]=inp.value.trim();taSync()});c2.appendChild(inp)}
+    var sp=document.createElement("span");sp.className="pool";sp.textContent=p.pool==="M"?t("taMaj"):t("taMin");c2.appendChild(sp);
+    var c3=document.createElement("span");c3.className="ar";
+    if(S.tc[i]){c3.innerHTML='<span class="num">'+S.tc[i]+'</span><a href="'+arcURL(S.tc[i])+'" target="_blank" rel="noopener">'+t("taRead")+"</a>"}
+    else c3.innerHTML='<span class="small">—</span>';
+    li.appendChild(c1);li.appendChild(c2);li.appendChild(c3);ol.appendChild(li);
+  });
+  R.appendChild(ol);
+}
+$("t-draw").addEventListener("click",function(){
+  var M=TM[S.tm];
+  if(S.tc.length>=M.pos.length){taNew();$("question").value="";taRender();return}
+  taPut(taRandom());taRender();
+});
+$("t-all").addEventListener("click",function(){
+  var M=TM[S.tm];while(S.tc.length<M.pos.length){S.tc.push(taRandom())}
+  if(S.tcur==null){var e={m:"tarot",tm:S.tm,c:S.tc.slice(),tq:S.tq.slice()};journalAdd(e);S.tcur=e.t}else taSync();
+  taRender();
+});
+$("t-add").addEventListener("click",function(){var n=parseInt($("t-num").value,10);if(taPut(n)){$("t-num").value=""}taRender()});
+$("t-num").addEventListener("keydown",function(ev){if(ev.key==="Enter"){ev.preventDefault();$("t-add").click()}});
+
 /* ---------- journal ---------- */
 function journalAdd(e){
   e.t=Date.now();e.q=$("question").value.trim().slice(0,200);
@@ -1967,6 +2130,7 @@ function journalAdd(e){
 }
 var editing=null;
 function entryLabel(e){
+  if(e.m==="tarot")return taLabel(e);
   if(e.m==="ic")return"I Ching: "+e.n1+" "+hexTitle(e.n1)+(e.n2?" → "+e.n2+" "+hexTitle(e.n2):"");
   var n=moNumber(e.c[0],e.c[1]);return"Mo: "+SYL[e.c[0]].i+" "+SYL[e.c[1]].i+", "+moName(n);
 }
@@ -1975,9 +2139,10 @@ function entryDate(e,full){
   try{return d.toLocaleDateString(t("locale"),full?{day:"2-digit",month:"long",year:"numeric"}:{day:"2-digit",month:"short"})+" "+d.toLocaleTimeString(t("locale"),{hour:"2-digit",minute:"2-digit"})}catch(x){return""}
 }
 function mine(x){return x.m===S.mode}
+function jKey(){return S.mode==="mo"?"journalMo":S.mode==="tarot"?"journalTa":"journalIc"}
 function renderJournal(){
   var ul=$("j-list");ul.innerHTML="";
-  $("jh").textContent=t(S.mode==="mo"?"journalMo":"journalIc");
+  $("jh").textContent=t(jKey());
   var V=J.filter(mine);
   $("j-empty").hidden=V.length>0;$("j-clear").hidden=V.length===0;$("j-export").hidden=V.length===0;
   var nonStar=V.filter(function(x){return!x.s}).length;$("j-prune").hidden=!(nonStar>0&&nonStar<V.length);if(!pruneArmed)$("j-prune").textContent=t("jPrune");
@@ -1992,6 +2157,7 @@ function renderJournal(){
     b.addEventListener("click",function(){
       if(S.busy)return;
       $("question").value=e.q||"";
+      if(e.m==="tarot"){setMode("tarot");S.tm=e.tm;S.tc=e.c.slice();S.tq=(e.tq||[]).slice();S.tcur=e.t;taRender();$("panel-tarot").scrollIntoView({behavior:reduce?"auto":"smooth"});return}
       if(e.m==="ic"){setMode("ic");S.look=null;S.vals=e.v.slice();S.fromJournal=true;$("ic-sum").textContent="";renderBuild();$("panel-ic").scrollIntoView({behavior:reduce?"auto":"smooth"})}
       else{setMode("mo");S.casts=e.c.slice();S.fromJournal=true;renderMo();$("panel-mo").scrollIntoView({behavior:reduce?"auto":"smooth"})}
     });
@@ -2029,9 +2195,10 @@ function renderJournal(){
   });
 }
 $("j-export").addEventListener("click",function(){
-  var out=[t(S.mode==="mo"?"journalMo":"journalIc"),""];
+  var out=[t(jKey()),""];
   J.filter(mine).forEach(function(e){
     out.push(entryDate(e,true));out.push(entryLabel(e));
+    if(e.m==="tarot"&&TM[e.tm].pos.length>1)taRows(e.tm,e.c,e.tq).forEach(function(r){out.push("  "+r)});
     if(e.q)out.push(t("jQx")+": "+e.q);
     if(e.n)out.push(t("jNx")+": "+e.n);
     out.push("");
@@ -2039,7 +2206,7 @@ $("j-export").addEventListener("click",function(){
   var blob=new Blob([out.join("\n")],{type:"text/plain;charset=utf-8"});
   var a=document.createElement("a"),d=new Date();
   a.href=URL.createObjectURL(blob);
-  a.download="oraculo-diario-"+(S.mode==="mo"?"mo-":"iching-")+d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2)+".txt";
+  a.download="oraculo-diario-"+(S.mode==="mo"?"mo-":S.mode==="tarot"?"tarot-":"iching-")+d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2)+".txt";
   document.body.appendChild(a);a.click();a.remove();
   setTimeout(function(){URL.revokeObjectURL(a.href)},4000);
 });
@@ -2061,8 +2228,8 @@ function start(d){
   var l=d.lang;if(!l){try{l=localStorage.getItem(LANGKEY)}catch(e){}}
   LANG=l==="en"?"en":"pt";
   var m=d.mode;
-  if(!m){if(location.hash==="#mo")m="mo";else if(location.hash==="#iching")m="ic";else{try{m=localStorage.getItem(MODEKEY)}catch(e){}}}
-  setMode(m==="mo"?"mo":"ic",true);
+  if(!m){if(location.hash==="#mo")m="mo";else if(location.hash==="#tarot")m="tarot";else if(location.hash==="#iching")m="ic";else{try{m=localStorage.getItem(MODEKEY)}catch(e){}}}
+  setMode(m==="mo"||m==="tarot"?m:"ic",true);
   if(Array.isArray(d.vals))S.vals=d.vals.filter(function(v){return v>=6&&v<=9}).slice(0,6);
   if(Array.isArray(d.casts))S.casts=d.casts.filter(function(v){return v>=0&&v<=5}).slice(0,2);
   if(S.vals.length===6||S.casts.length===2)S.fromJournal=true;
