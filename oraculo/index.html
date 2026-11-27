@@ -164,7 +164,15 @@ th{font-weight:600;color:var(--muted)}
 .journal h2{font-size:1.45rem}
 .journal{display:flex;flex-direction:column;gap:10px;border-top:1px solid var(--rule);padding-top:18px}
 .jlist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
-.jlist button{width:100%;text-align:left;background:transparent;border:0;border-bottom:1px solid var(--rule);padding:9px 0;display:grid;grid-template-columns:8.2rem 1fr;gap:10px}
+.jlist li{border-bottom:1px solid var(--rule);display:grid;grid-template-columns:1fr auto;align-items:start;column-gap:8px}
+.jlist .jopen{width:100%;text-align:left;background:transparent;border:0;padding:9px 0;display:grid;grid-template-columns:8.2rem 1fr;gap:10px}
+.jlist .jedit{background:transparent;border:0;color:var(--muted);font-size:.88rem;padding:10px 0 9px 6px;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.jlist .nn{display:block;color:var(--muted);font-size:.92rem;white-space:pre-wrap;overflow-wrap:anywhere;margin-top:2px}
+.jed{grid-column:1/-1;display:flex;flex-direction:column;gap:6px;padding:2px 0 14px}
+.jed label{font-size:.9rem;color:var(--muted)}
+.jed input,.jed textarea{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--rule);border-radius:8px;padding:9px 11px;width:100%}
+.jed textarea{min-height:5.5em;resize:vertical}
+.jed .actions{display:flex;gap:8px;margin-top:4px}
 .jlist .d{color:var(--muted);font-size:.9rem;font-variant-numeric:tabular-nums}
 .jlist .r{min-width:0}
 .jlist .qq{display:block;color:var(--muted);font-style:italic;font-size:.95rem;overflow-wrap:anywhere}
@@ -270,7 +278,7 @@ footer{color:var(--muted);font-size:.92rem;border-top:1px solid var(--rule);padd
     <h2 id="jh" data-t="journal"></h2>
     <p class="small" id="j-empty" data-t="jEmpty"></p>
     <ul class="jlist" id="j-list"></ul>
-    <div class="actions"><button class="ghost" id="j-clear" hidden></button></div>
+    <div class="actions"><button class="ghost" id="j-export" data-t="jExport" hidden></button> <button class="ghost" id="j-clear" hidden></button></div>
   </section>
 
   <footer data-t="footer"></footer>
@@ -1554,7 +1562,7 @@ var T={
 en:{
 intro:"Cast the die of Mañjuśrī or throw the three coins. The full reading appears below the cast: the Judgment, the Image and the lines for the I Ching; the sign, the eleven areas of life and the supports for the Mo.",
 tabIcSub:"three coins, six throws",tabMoSub:"one die, two casts",
-qLabel:"Your question (optional; kept with the reading in the journal)",
+qLabel:"Your question (optional; kept with the reading in the journal, where you can also annotate it later)",
 throwC:"Throw the coins",newR:"New reading",sixCast:"Six lines cast.",throwN:"Throw {n} of 6",firstBottom:". The first line goes at the bottom.",
 icManual:"Threw real coins? Enter the total:",
 icLookSum:"Look up a hexagram",hexagram:"Hexagram",show:"Show",icLookNote:"Opens a hexagram with all six lines, without casting. Nothing is added to the journal.",
@@ -1586,13 +1594,13 @@ fullMo:"Full text in the Mo book: page <b>{a}</b> (PDF page <b>{b}</b>).",
 cats:["Family, property and life","Intentions and aims","Friends and wealth","Enemies","Guests","Illness","Harmful spirits","Spiritual practice","A lost article","Will they come? Will it be done?","All other matters"],
 firmQ:"How firm is the answer?",firmTx:"Cast twice more. The same pair again means very firm; the pair reversed means weak; any other pair leaves the answer as it stands.",
 firmBtn:"Cast twice more",firmSame:"The same pair: the answer is very firm.",firmRev:"The pair reversed: the answer is weak.",firmOther:"A different pair: the answer stands as it is.",
-journal:"Journal",jEmpty:"Your readings will be listed here. They are kept on this device only.",jClear:"Clear the journal",jConfirm:"Tap again to erase every reading",
-footer:"The readings in this app are written for it: the oracle phrases of the I Ching are rendered afresh from the Chinese, and each Mo answer is a condensed account of Mipham's text. The page references point to the full text in your two PDF files: <i>The I Ching or Book of Changes</i> (Wilhelm/Baynes) and <i>Mo: Tibetan Divination System</i> (Mipham; translated by Goldberg and Dakpa).<br>Version 5.",
+journal:"Journal",jEmpty:"Your readings will be listed here. They are kept on this device only.",jClear:"Clear the journal",jEdit:"annotate",jEditOn:"edit note",jQ:"Question or reference",jN:"Notes (what happened, how you read it…)",jSave:"Save",jCancel:"Cancel",jExport:"Export the journal (.txt)",jQx:"Question",jNx:"Notes",jConfirm:"Tap again to erase every reading",
+footer:"The readings in this app are written for it: the oracle phrases of the I Ching are rendered afresh from the Chinese, and each Mo answer is a condensed account of Mipham's text. The page references point to the full text in your two PDF files: <i>The I Ching or Book of Changes</i> (Wilhelm/Baynes) and <i>Mo: Tibetan Divination System</i> (Mipham; translated by Goldberg and Dakpa).<br>Version 6.",
 locale:"en-GB"},
 pt:{
 intro:"Lance o dado de Mañjuśrī ou jogue as três moedas. A leitura completa aparece logo abaixo: o Julgamento, a Imagem e as linhas do I Ching; o sinal, as onze áreas da vida e os apoios do Mo.",
 tabIcSub:"três moedas, seis lançamentos",tabMoSub:"um dado, dois lançamentos",
-qLabel:"Sua pergunta (opcional; fica guardada com a leitura no diário)",
+qLabel:"Sua pergunta (opcional; fica guardada com a leitura no diário, onde também pode ser anotada depois)",
 throwC:"Jogar as moedas",newR:"Nova leitura",sixCast:"Seis linhas lançadas.",throwN:"Lançamento {n} de 6",firstBottom:". A primeira linha fica embaixo.",
 icManual:"Jogou moedas de verdade? Indique o total:",
 icLookSum:"Consultar um hexagrama",hexagram:"Hexagrama",show:"Mostrar",icLookNote:"Abre um hexagrama com as seis linhas, sem lançar. Nada é acrescentado ao diário.",
@@ -1624,8 +1632,8 @@ fullMo:"Texto completo no livro do Mo: página <b>{a}</b> (página <b>{b}</b> do
 cats:["Família, bens e vida","Intenções e objetivos","Amigos e riqueza","Inimigos","Visitas e viajantes","Doença","Espíritos nocivos","Prática espiritual","Objeto perdido","Virão? Será realizado?","Todos os outros assuntos"],
 firmQ:"Quão firme é a resposta?",firmTx:"Lance mais duas vezes. O mesmo par de novo significa muito firme; o par invertido significa fraca; qualquer outro par deixa a resposta como está.",
 firmBtn:"Lançar mais duas vezes",firmSame:"O mesmo par: a resposta é muito firme.",firmRev:"O par invertido: a resposta é fraca.",firmOther:"Um par diferente: a resposta permanece como está.",
-journal:"Diário",jEmpty:"Suas leituras aparecerão aqui. Ficam guardadas apenas neste aparelho.",jClear:"Apagar o diário",jConfirm:"Toque de novo para apagar todas as leituras",
-footer:"As leituras deste aplicativo foram escritas para ele: as frases oraculares do I Ching foram vertidas de novo a partir do chinês, e cada resposta do Mo é um relato condensado do texto de Mipham. As referências de página remetem ao texto completo nos seus dois PDFs: <i>The I Ching or Book of Changes</i> (Wilhelm/Baynes) e <i>Mo: Tibetan Divination System</i> (Mipham; tradução de Goldberg e Dakpa).<br>Versão 5.",
+journal:"Diário",jEmpty:"Suas leituras aparecerão aqui. Ficam guardadas apenas neste aparelho.",jClear:"Apagar o diário",jEdit:"anotar",jEditOn:"editar nota",jQ:"Pergunta ou referência",jN:"Notas (o que aconteceu, como você leu…)",jSave:"Guardar",jCancel:"Cancelar",jExport:"Exportar o diário (.txt)",jQx:"Pergunta",jNx:"Notas",jConfirm:"Toque de novo para apagar todas as leituras",
+footer:"As leituras deste aplicativo foram escritas para ele: as frases oraculares do I Ching foram vertidas de novo a partir do chinês, e cada resposta do Mo é um relato condensado do texto de Mipham. As referências de página remetem ao texto completo nos seus dois PDFs: <i>The I Ching or Book of Changes</i> (Wilhelm/Baynes) e <i>Mo: Tibetan Divination System</i> (Mipham; tradução de Goldberg e Dakpa).<br>Versão 6.",
 locale:"pt-BR"}
 };
 var LANG="pt",LANGKEY="mo-iching-lang";
@@ -1715,7 +1723,7 @@ function figHTML(arr){return '<div class="fig" aria-hidden="true">'+arr.map(line
 var S={mode:"ic",vals:[],casts:[],busy:false,fromJournal:false,look:null};
 var KEY="mo-iching-journal-v1",MODEKEY="mo-iching-mode";
 function loadJ(){try{var j=JSON.parse(localStorage.getItem(KEY)||"[]");return Array.isArray(j)?j:[]}catch(e){return[]}}
-function saveJ(j){try{localStorage.setItem(KEY,JSON.stringify(j.slice(0,60)))}catch(e){}}
+function saveJ(j){try{localStorage.setItem(KEY,JSON.stringify(j.slice(0,500)))}catch(e){}}
 var J=loadJ();
 
 /* ---------- language ---------- */
@@ -1940,21 +1948,26 @@ $("mo-cast").addEventListener("click",function(){
 /* ---------- journal ---------- */
 function journalAdd(e){
   e.t=Date.now();e.q=$("question").value.trim().slice(0,200);
-  J.unshift(e);J=J.slice(0,60);saveJ(J);renderJournal();
+  J.unshift(e);J=J.slice(0,500);saveJ(J);renderJournal();
+}
+var editing=null;
+function entryLabel(e){
+  if(e.m==="ic")return"I Ching: "+e.n1+" "+hexTitle(e.n1)+(e.n2?" → "+e.n2+" "+hexTitle(e.n2):"");
+  var n=moNumber(e.c[0],e.c[1]);return"Mo: "+SYL[e.c[0]].i+" "+SYL[e.c[1]].i+", "+moName(n);
+}
+function entryDate(e,full){
+  var d=new Date(e.t);
+  try{return d.toLocaleDateString(t("locale"),full?{day:"2-digit",month:"long",year:"numeric"}:{day:"2-digit",month:"short"})+" "+d.toLocaleTimeString(t("locale"),{hour:"2-digit",minute:"2-digit"})}catch(x){return""}
 }
 function renderJournal(){
   var ul=$("j-list");ul.innerHTML="";
-  $("j-empty").hidden=J.length>0;$("j-clear").hidden=J.length===0;
+  $("j-empty").hidden=J.length>0;$("j-clear").hidden=J.length===0;$("j-export").hidden=J.length===0;
   J.forEach(function(e){
-    var li=document.createElement("li"),b=document.createElement("button");
-    var d=new Date(e.t),ds="";
-    try{ds=d.toLocaleDateString(t("locale"),{day:"2-digit",month:"short"})+" "+d.toLocaleTimeString(t("locale"),{hour:"2-digit",minute:"2-digit"})}catch(x){ds=""}
-    var label;
-    if(e.m==="ic"){label="I Ching: "+e.n1+" "+hexTitle(e.n1)+(e.n2?" → "+e.n2+" "+hexTitle(e.n2):"")}
-    else{var n=moNumber(e.c[0],e.c[1]);label="Mo: "+SYL[e.c[0]].i+" "+SYL[e.c[1]].i+", "+moName(n)}
-    var s1=document.createElement("span");s1.className="d";s1.textContent=ds;
-    var s2=document.createElement("span");s2.className="r";s2.textContent=label;
+    var li=document.createElement("li"),b=document.createElement("button");b.className="jopen";
+    var s1=document.createElement("span");s1.className="d";s1.textContent=entryDate(e);
+    var s2=document.createElement("span");s2.className="r";s2.textContent=entryLabel(e);
     if(e.q){var qq=document.createElement("span");qq.className="qq";qq.textContent=e.q;s2.appendChild(qq)}
+    if(e.n){var nn=document.createElement("span");nn.className="nn";nn.textContent=e.n;s2.appendChild(nn)}
     b.appendChild(s1);b.appendChild(s2);
     b.addEventListener("click",function(){
       if(S.busy)return;
@@ -1962,9 +1975,45 @@ function renderJournal(){
       if(e.m==="ic"){setMode("ic");S.look=null;S.vals=e.v.slice();S.fromJournal=true;$("ic-sum").textContent="";renderBuild();$("panel-ic").scrollIntoView({behavior:reduce?"auto":"smooth"})}
       else{setMode("mo");S.casts=e.c.slice();S.fromJournal=true;renderMo();$("panel-mo").scrollIntoView({behavior:reduce?"auto":"smooth"})}
     });
-    li.appendChild(b);ul.appendChild(li);
+    var ed=document.createElement("button");ed.className="jedit";
+    ed.textContent=(e.q||e.n)?t("jEditOn"):t("jEdit");
+    ed.setAttribute("aria-expanded",editing===e.t);
+    ed.addEventListener("click",function(){editing=editing===e.t?null:e.t;renderJournal();if(editing){var f=document.getElementById("jq-"+e.t);if(f)f.focus()}});
+    li.appendChild(b);li.appendChild(ed);
+    if(editing===e.t){
+      var box=document.createElement("div");box.className="jed";
+      box.innerHTML='<label for="jq-'+e.t+'">'+t("jQ")+'</label><input id="jq-'+e.t+'" type="text" maxlength="300" autocomplete="off">'+
+        '<label for="jn-'+e.t+'">'+t("jN")+'</label><textarea id="jn-'+e.t+'" maxlength="3000"></textarea>'+
+        '<div class="actions"><button class="primary" type="button">'+t("jSave")+'</button><button class="ghost" type="button">'+t("jCancel")+'</button></div>';
+      var qi=box.querySelector("input"),ni=box.querySelector("textarea"),bs=box.querySelectorAll(".actions button");
+      qi.value=e.q||"";ni.value=e.n||"";
+      bs[0].addEventListener("click",function(){
+        e.q=qi.value.trim().slice(0,300);e.n=ni.value.trim().slice(0,3000);
+        if(!e.n)delete e.n;
+        saveJ(J);editing=null;renderJournal();
+      });
+      bs[1].addEventListener("click",function(){editing=null;renderJournal()});
+      qi.addEventListener("keydown",function(ev){if(ev.key==="Enter"){ev.preventDefault();bs[0].click()}});
+      li.appendChild(box);
+    }
+    ul.appendChild(li);
   });
 }
+$("j-export").addEventListener("click",function(){
+  var out=[t("journal")+" · Mo & I Ching",""];
+  J.forEach(function(e){
+    out.push(entryDate(e,true));out.push(entryLabel(e));
+    if(e.q)out.push(t("jQx")+": "+e.q);
+    if(e.n)out.push(t("jNx")+": "+e.n);
+    out.push("");
+  });
+  var blob=new Blob([out.join("\n")],{type:"text/plain;charset=utf-8"});
+  var a=document.createElement("a"),d=new Date();
+  a.href=URL.createObjectURL(blob);
+  a.download="oraculo-diario-"+d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2)+".txt";
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(a.href)},4000);
+});
 var clearArmed=false;
 $("j-clear").addEventListener("click",function(){
   if(!clearArmed){clearArmed=true;this.textContent=t("jConfirm");var self=this;setTimeout(function(){clearArmed=false;self.textContent=t("jClear")},4000);return}
