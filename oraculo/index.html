@@ -184,6 +184,7 @@ th{font-weight:600;color:var(--muted)}
 .help summary{font-family:var(--body);font-size:.95rem;font-weight:400;color:var(--muted)}
 .help details[open] summary{color:var(--ink)}
 .help details > *:not(summary){font-size:.95rem}
+.help .lookup select,.help .lookup button{font-size:1rem}
 footer{color:var(--muted);font-size:.92rem;border-top:1px solid var(--rule);padding-top:14px}
 @media (max-width:480px){ .cats div{grid-template-columns:1fr;gap:2px} .lines li{grid-template-columns:1.6rem 1fr} header h1{font-size:2.1rem} .hexcard{gap:14px} .fig{width:64px} .hexcard h3,.mocard h3{font-size:1.6rem} }
 @media (prefers-reduced-motion:reduce){ .coin{transition:none} .die.rolling{animation:none} }
@@ -262,16 +263,6 @@ footer{color:var(--muted);font-size:.92rem;border-top:1px solid var(--rule);padd
       </div>
     </div>
     <div class="reading" id="mo-result" hidden></div>
-    <details>
-      <summary data-t="moLookSum"></summary>
-      <div class="lookup"><select id="mo-sel-a"></select><select id="mo-sel-b"></select><button class="ghost" id="mo-show" data-t="show"></button></div>
-      <p class="small" data-t="moLookNote"></p>
-    </details>
-    <details>
-      <summary data-t="sylSum"></summary>
-      <p class="small" data-t="sylNote"></p>
-      <div class="tablewrap"><table id="syl-table"></table></div>
-    </details>
   </section>
 
   <section class="journal" aria-labelledby="jh">
@@ -289,6 +280,19 @@ footer{color:var(--muted);font-size:.92rem;border-top:1px solid var(--rule);padd
     <details>
       <summary data-t="coinsSum"></summary>
       <div data-t="coins"></div>
+    </details>
+  </section>
+
+  <section class="help" id="help-mo" hidden>
+    <details>
+      <summary data-t="moLookSum"></summary>
+      <div class="lookup"><select id="mo-sel-a"></select><select id="mo-sel-b"></select><button class="ghost" id="mo-show" data-t="show"></button></div>
+      <p class="small" data-t="moLookNote"></p>
+    </details>
+    <details>
+      <summary data-t="sylSum"></summary>
+      <p class="small" data-t="sylNote"></p>
+      <div class="tablewrap"><table id="syl-table"></table></div>
     </details>
   </section>
 
@@ -1606,7 +1610,7 @@ cats:["Family, property and life","Intentions and aims","Friends and wealth","En
 firmQ:"How firm is the answer?",firmTx:"Cast twice more. The same pair again means very firm; the pair reversed means weak; any other pair leaves the answer as it stands.",
 firmBtn:"Cast twice more",firmSame:"The same pair: the answer is very firm.",firmRev:"The pair reversed: the answer is weak.",firmOther:"A different pair: the answer stands as it is.",
 journal:"Journal",jEmpty:"Your readings will be listed here. They are kept on this device only.",jClear:"Clear the journal",jEdit:"annotate",jEditOn:"edit note",jQ:"Question or reference",jN:"Notes (what happened, how you read it…)",jSave:"Save",jCancel:"Cancel",jDel:"Delete this reading",jStar:"Mark as favourite",jUnstar:"Remove from favourites",jPrune:"Delete the readings without a star",jPruneC:"Tap again to delete {n} reading(s) without a star",jDelC:"Tap again to delete",jExport:"Export the journal (.txt)",jQx:"Question",jNx:"Notes",jConfirm:"Tap again to erase every reading",
-footer:"The readings in this app are written for it: the oracle phrases of the I Ching are rendered afresh from the Chinese, and each Mo answer is a condensed account of Mipham's text. The page references point to the full text in your two PDF files: <i>The I Ching or Book of Changes</i> (Wilhelm/Baynes) and <i>Mo: Tibetan Divination System</i> (Mipham; translated by Goldberg and Dakpa).<br>Version 9.",
+footer:"The readings in this app are written for it: the oracle phrases of the I Ching are rendered afresh from the Chinese, and each Mo answer is a condensed account of Mipham's text. The page references point to the full text in your two PDF files: <i>The I Ching or Book of Changes</i> (Wilhelm/Baynes) and <i>Mo: Tibetan Divination System</i> (Mipham; translated by Goldberg and Dakpa).<br>Version 10.",
 locale:"en-GB"},
 pt:{
 intro:"Lance o dado de Mañjuśrī ou jogue as três moedas. A leitura completa aparece logo abaixo: o Julgamento, a Imagem e as linhas do I Ching; o sinal, as onze áreas da vida e os apoios do Mo.",
@@ -1644,7 +1648,7 @@ cats:["Família, bens e vida","Intenções e objetivos","Amigos e riqueza","Inim
 firmQ:"Quão firme é a resposta?",firmTx:"Lance mais duas vezes. O mesmo par de novo significa muito firme; o par invertido significa fraca; qualquer outro par deixa a resposta como está.",
 firmBtn:"Lançar mais duas vezes",firmSame:"O mesmo par: a resposta é muito firme.",firmRev:"O par invertido: a resposta é fraca.",firmOther:"Um par diferente: a resposta permanece como está.",
 journal:"Diário",jEmpty:"Suas leituras aparecerão aqui. Ficam guardadas apenas neste aparelho.",jClear:"Apagar o diário",jEdit:"anotar",jEditOn:"editar nota",jQ:"Pergunta ou referência",jN:"Notas (o que aconteceu, como você leu…)",jSave:"Guardar",jCancel:"Cancelar",jDel:"Excluir esta leitura",jStar:"Marcar como favorita",jUnstar:"Tirar dos favoritos",jPrune:"Apagar as leituras sem estrela",jPruneC:"Toque de novo para apagar {n} leitura(s) sem estrela",jDelC:"Toque de novo para excluir",jExport:"Exportar o diário (.txt)",jQx:"Pergunta",jNx:"Notas",jConfirm:"Toque de novo para apagar todas as leituras",
-footer:"As leituras deste aplicativo foram escritas para ele: as frases oraculares do I Ching foram vertidas de novo a partir do chinês, e cada resposta do Mo é um relato condensado do texto de Mipham. As referências de página remetem ao texto completo nos seus dois PDFs: <i>The I Ching or Book of Changes</i> (Wilhelm/Baynes) e <i>Mo: Tibetan Divination System</i> (Mipham; tradução de Goldberg e Dakpa).<br>Versão 9.",
+footer:"As leituras deste aplicativo foram escritas para ele: as frases oraculares do I Ching foram vertidas de novo a partir do chinês, e cada resposta do Mo é um relato condensado do texto de Mipham. As referências de página remetem ao texto completo nos seus dois PDFs: <i>The I Ching or Book of Changes</i> (Wilhelm/Baynes) e <i>Mo: Tibetan Divination System</i> (Mipham; tradução de Goldberg e Dakpa).<br>Versão 10.",
 locale:"pt-BR"}
 };
 var LANG="pt",LANGKEY="mo-iching-lang";
@@ -1761,7 +1765,7 @@ $("lang-en").addEventListener("click",function(){setLang("en")});
 /* ---------- mode ---------- */
 function setMode(m,fromHash){
   S.mode=m;$("app").setAttribute("data-mode",m);
-  $("panel-ic").hidden=m!=="ic";$("help-ic").hidden=m!=="ic";$("panel-mo").hidden=m!=="mo";
+  $("panel-ic").hidden=m!=="ic";$("help-ic").hidden=m!=="ic";$("help-mo").hidden=m!=="mo";$("panel-mo").hidden=m!=="mo";
   $("tab-ic").setAttribute("aria-selected",m==="ic");$("tab-mo").setAttribute("aria-selected",m==="mo");
   try{localStorage.setItem(MODEKEY,m)}catch(e){}
   if(!fromHash){try{history.replaceState(null,"","#"+(m==="mo"?"mo":"iching"))}catch(e){}}
